@@ -38,7 +38,11 @@ ALLOWED_EXTENSIONS = {"pdf", "docx", "txt"}
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "skillpilot-dev-secret-change-me")
-app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 8 MB
+app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
+
+# Initialize uploads directory and database for both local runs and Vercel
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+db.init_db()
 
 planner = PlannerAgent()
 
@@ -187,7 +191,5 @@ def api_system_status():
 
 
 if __name__ == "__main__":
-    db.init_db()
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host="0.0.0.0", port=port)
