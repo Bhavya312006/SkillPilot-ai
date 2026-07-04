@@ -9,7 +9,13 @@ import os
 import time
 from contextlib import contextmanager
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "skillpilot.db")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Use /tmp on Vercel because it's the writable directory there.
+if os.getenv("VERCEL"):
+    DB_PATH = "/tmp/skillpilot.db"
+else:
+    DB_PATH = os.path.join(BASE_DIR, "skillpilot.db")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS students (
